@@ -1,24 +1,286 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#78c9a7"><title>Frogtastic Games! — Pondside Play</title><style>
 :root{--deep:#124e46;--cream:#fff9db;--gold:#ffdf83}*{box-sizing:border-box}body{margin:0;color:var(--deep);font-family:system-ui,sans-serif;background:linear-gradient(#9bd9a7,#328f83);min-height:100vh}header{position:sticky;top:0;z-index:3;background:#f8ffdfed;border-bottom:4px solid #6dbd91}.topbar{max-width:1100px;margin:auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:1.35rem;font-weight:900;color:var(--deep);text-decoration:none}.tabs,.shop-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.tabs button,.shop-tabs button,button{border:0;border-radius:999px;padding:9px 14px;background:#e2f2c5;color:var(--deep);font:inherit;font-weight:800;cursor:pointer}.tabs button[aria-selected=true],.shop-tabs button[aria-selected=true],button:hover{background:var(--gold)}main{max-width:1100px;margin:auto;padding:20px}.hero{text-align:center;color:#fffbe1}.hero h1{font-size:clamp(2rem,6vw,4rem);margin:.3em}.bank{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;background:#fff9db;border-radius:18px;padding:12px;margin:12px auto;max-width:800px;font-weight:800}.bank input{max-width:180px;padding:9px;border:2px solid #8fca8d;border-radius:12px;font:inherit}.panel[hidden]{display:none}.section-title{text-align:center;color:#fffbe1}.game-list{display:grid;grid-template-columns:repeat(3,minmax(0,240px));justify-content:center;gap:16px}.game-card{padding:14px;background:var(--cream);border:3px solid #f4ffc9;border-radius:20px;text-align:center;text-decoration:none;color:var(--deep);font-weight:900}.game-preview{width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#e8f5d6}.game-preview svg{width:100%;height:100%;display:block}.game-name{display:block;margin-top:8px}.game-blurb{display:block;margin-top:4px;font-weight:600;font-size:.85rem;line-height:1.25}.shop-tabs,.profile-tabs{margin:18px auto}.shop-grid,.animal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:900px;margin:auto}.shop-item,.animal-card{background:var(--cream);border:3px solid #f4ffc9;border-radius:16px;aspect-ratio:1;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;min-width:0;box-shadow:0 4px 0 #26775e55;cursor:pointer}.shop-item:hover,.shop-item:focus-visible,.animal-card:hover,.animal-card:focus-visible{outline:3px solid var(--gold);transform:translateY(-2px)}.shop-item svg{width:55%;height:43%}.shop-name{font-weight:850;font-size:clamp(.65rem,1.3vw,.9rem);line-height:1.1}.shop-price{font-size:.8rem;font-weight:800}.animal-card svg{width:74%;height:60%}.animal-card .animal-name{font-weight:850;font-size:clamp(.65rem,1.3vw,.9rem)}.animal-card .animal-cost{font-weight:800;font-size:.75rem}.animal-card.selected{outline:4px solid #71c778}.animal-card.locked .animal-art{filter:saturate(.55)}.status{text-align:center;min-height:1.5em;font-weight:800;color:#fff9db}.note{text-align:center;color:#fff9db;font-weight:700}.profile-summary{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:16px;margin:12px auto;background:#fff9db;border-radius:18px;max-width:650px;font-weight:800}.profile-summary svg{width:115px;height:115px;background:#e8f5d6;border-radius:20px}.profile-hint{text-align:center;color:#fff9db;font-weight:700}@media(max-width:600px){main{padding:12px 6px}.shop-grid,.animal-grid{gap:4px}.shop-item,.animal-card{padding:4px;border-radius:9px;border-width:2px}.shop-name,.shop-price,.animal-card .animal-name,.animal-card .animal-cost{font-size:.58rem}.game-list{gap:7px}.game-card{padding:7px;font-size:.8rem}.game-name{margin-top:5px}.game-blurb{font-size:.68rem;margin-top:3px}.animal-card svg{width:80%;height:55%}}
+/* ---- Lily Pad Town (Shop) ---- */
+.town-map{position:relative;width:100%;max-width:760px;margin:10px auto 0;aspect-ratio:400/470;border-radius:24px;overflow:hidden;border:4px solid #f4ffc9;box-shadow:0 6px 0 #26775e55;background:#a9df9a;touch-action:manipulation}
+.town-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.town-building{position:absolute;transform:translate(-50%,-100%);width:30%;padding:0;border:0;border-radius:14px;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2;transition:transform .15s}
+.town-building:hover,.town-building:focus-visible{background:transparent;transform:translate(-50%,-100%) scale(1.06)}
+.town-building:focus-visible{outline:4px solid var(--gold)}
+.town-building.near .b-door{filter:drop-shadow(0 0 6px #ffdf83)}
+.town-building svg{width:100%;height:auto;display:block;overflow:visible}
+.town-sign{display:inline-block;max-width:100%;background:#fff9db;border:2.5px solid #8a684d;border-radius:8px;padding:1px 6px;font-weight:900;font-size:clamp(.62rem,2.6vw,.95rem);line-height:1.15;color:var(--deep);box-shadow:0 2px 0 #8a684d55;white-space:nowrap}
+.town-owned{font-size:clamp(.55rem,2.2vw,.78rem);font-weight:800;color:#124e46;background:#e2f2c5cc;border-radius:999px;padding:0 6px}
+.town-walker,.inside-walker{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-100%)}
+.town-walker{width:13%;transition:left .45s ease-in-out,top .45s ease-in-out}
+.walker-art{display:block;width:100%}
+.walker-art svg{display:block;width:100%;height:auto;overflow:visible}
+.walker-art.flip{transform:scaleX(-1)}
+.walker-shadow{position:absolute;left:15%;right:15%;bottom:-4%;height:12%;border-radius:50%;background:#124e4633;z-index:-1}
+.hopping .walker-art{animation:hop .32s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-22%)}}
+.town-controls{display:flex;justify-content:center;gap:10px;margin:12px auto 0}
+.town-controls button{min-width:56px;font-size:1.1rem;box-shadow:0 3px 0 #26775e55}
+.town-controls .enter-btn{background:var(--gold);min-width:140px;font-size:1rem}
+.town-keys{font-size:.85rem;margin:8px 0 0}
+.shop-inside[hidden],.town-map[hidden],.town-controls[hidden],.town-keys[hidden]{display:none}.profile-stats[hidden]{display:none}
+.shop-inside{max-width:900px;margin:8px auto 0}
+.inside-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff9db;border-radius:16px;padding:8px 10px;font-weight:800}
+.inside-title{font-size:1.05rem;text-align:center;flex:1}
+.inside-coins{background:#e2f2c5;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.leave-btn{background:#e2f2c5}
+.shop-room{position:relative;margin:10px auto;aspect-ratio:400/230;border-radius:20px;overflow:hidden;border:4px solid #f4ffc9;box-shadow:0 5px 0 #26775e55}
+.room-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.room-shelf-items{position:absolute;left:59%;width:37.5%;top:0;height:100%;pointer-events:none}
+.room-shelf-items span{position:absolute;width:21%;transform:translate(-50%,-100%)}
+.room-shelf-items svg{width:100%;height:auto;display:block}
+.room-sign{position:absolute;left:50%;top:4%;transform:translateX(-50%);background:#fff9db;border:3px solid #8a684d;border-radius:10px;padding:2px 12px;font-weight:900;font-size:clamp(.8rem,3vw,1.2rem);white-space:nowrap}
+.inside-walker{left:34%;top:88%;width:15%}
+.inside-walker .hearts{position:absolute;left:50%;top:-10%;transform:translateX(-50%);font-size:clamp(1rem,4vw,1.8rem);opacity:0}
+.inside-walker.happy .walker-art{animation:happy .6s ease-in-out 2}
+.inside-walker.happy .hearts{animation:floatheart 1.2s ease-out 1}
+@keyframes happy{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-25%) rotate(-8deg)}60%{transform:translateY(-10%) rotate(8deg)}}
+@keyframes floatheart{0%{opacity:0;transform:translate(-50%,20%)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-120%)}}
+.inside-note{margin:6px 0 10px}
+.shop-grid.shelves{padding:12px 10px 14px;border-radius:18px;background:repeating-linear-gradient(#c68f57 0,#c68f57 0),#b5794a;border:4px solid #7d5230;box-shadow:inset 0 0 0 3px #d59a63}
+.bottom-bar{justify-content:center;margin-top:12px;background:transparent;padding:0}
+
+/* ---- Profile ---- */
+.profile-summary{text-align:left;flex-wrap:nowrap}.profile-summary #selectedAnimal{flex:none}
+.profile-details{display:flex;flex-direction:column;gap:4px;min-width:0}
+.profile-details .pname{font-size:1.15rem;font-weight:900}
+.profile-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.profile-stats span{background:#e2f2c5;border-radius:999px;padding:3px 10px;font-size:.85rem}
+.animal-card{position:relative}
+.animal-card .animal-cost{border-radius:999px;padding:0 6px;background:#e2f2c5}
+.animal-card.is-owned .animal-cost{background:#c9ecc0}
+.animal-card.selected{outline:4px solid #3f9d5a;background:#f1ffd9}
+.animal-card.selected .animal-cost{background:#3f9d5a;color:#fffbe1}
+.animal-card.locked{background:#f1f3df}
+.animal-card.locked .animal-cost{background:var(--gold)}
+.animal-card .lock-badge{position:absolute;top:4px;right:5px;font-size:.8rem}
+.profile-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@media(max-width:600px){.profile-summary svg{width:84px;height:84px}.town-map{border-radius:18px;border-width:3px}.profile-summary{gap:12px;padding:12px}.profile-summary svg{width:92px;height:92px}.town-keys{font-size:.75rem}.shop-grid.shelves{padding:8px 5px 10px}.inside-bar{font-size:.85rem}.inside-bar button{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.town-walker{transition:none}.hopping .walker-art,.inside-walker.happy .walker-art{animation:none}}
+
 </style></head><body><header><nav class="topbar" aria-label="Main navigation"><a class="brand" href="#top">🐸 Frogtastic Games!</a><div class="tabs" role="tablist" aria-label="Pond sections"><button role="tab" aria-controls="minigames" aria-selected="true" onclick="showPanel('minigames',this)">Minigames</button><button role="tab" aria-controls="shop" aria-selected="false" onclick="showPanel('shop',this)">Shop</button><button role="tab" aria-controls="profile" aria-selected="false" onclick="showPanel('profile',this)">Profile</button></div></nav></header><main id="top"><div class="hero"><h1>Welcome to the pond!</h1><p>Pick a game, hop in, and have a frogtastic time.</p></div><div class="bank"><label for="playerName">Player bank:</label><input id="playerName" placeholder="Enter Username" autocomplete="nickname"><strong id="coinBalance">Coins: enter your username</strong><button type="button" onclick="loadBank()">Load bank</button></div><div class="status" id="status" aria-live="polite"></div>
 <section class="panel" id="minigames"><h2 class="section-title">Pondside Minigames</h2><div class="game-list"><a class="game-card" href="https://froggybella.github.io/Katies-Cakes/" target="_blank" rel="noopener"><div class="game-preview"><svg viewBox="0 0 500 500" role="img" aria-label="Katie's Cakes bakery clipart"><rect width="500" height="500" fill="#ffe4ee"/><path d="M65 220Q250 90 435 220V500H65Z" fill="#fff9e6" stroke="#dc8caf" stroke-width="12"/><rect x="100" y="270" width="300" height="190" rx="30" fill="#ffd2df" stroke="#d888a8" stroke-width="10"/><path d="M100 320Q150 350 200 320T300 320T400 320" fill="none" stroke="white" stroke-width="24"/><circle cx="250" cy="280" r="54" fill="#69bd52"/><circle cx="225" cy="235" r="21" fill="#7acb5e"/><circle cx="275" cy="235" r="21" fill="#7acb5e"/><circle cx="225" cy="235" r="11" fill="white"/><circle cx="275" cy="235" r="11" fill="white"/><circle cx="228" cy="236" r="5"/><circle cx="278" cy="236" r="5"/></svg></div><span class="game-name">Katie's Cakes</span><span class="game-blurb">Bake cakes and earn bakery dollars.</span></a><a class="game-card" href="https://froggybella.github.io/Franny-Frog-House/" target="_blank" rel="noopener"><div class="game-preview"><svg viewBox="0 0 500 500" role="img" aria-label="Franny Frog House cottage clipart"><rect width="500" height="500" fill="#a9dfc2"/><path d="M0 370Q120 330 250 370T500 360V500H0Z" fill="#73a968"/><path d="M110 245 250 125l140 120v180H110Z" fill="#f7d8a6" stroke="#8a684d" stroke-width="12"/><path d="M85 250 250 105l165 145" fill="none" stroke="#bb765f" stroke-width="30"/><rect x="215" y="300" width="70" height="125" rx="8" fill="#a16f4d"/><ellipse cx="250" cy="420" rx="54" ry="39" fill="#61b94d"/><circle cx="228" cy="390" r="17" fill="#77ce5b"/><circle cx="272" cy="390" r="17" fill="#77ce5b"/><circle cx="228" cy="390" r="9" fill="white"/><circle cx="272" cy="390" r="9" fill="white"/><circle cx="230" cy="391" r="4"/><circle cx="274" cy="391" r="4"/></svg></div><span class="game-name">Franny Frog House</span><span class="game-blurb">Do your chores and buy a fancy hat.</span></a><a class="game-card" href="https://froggybella.github.io/Hopping-Frogs/" target="_blank" rel="noopener"><div class="game-preview"><svg viewBox="0 0 500 500" role="img" aria-label="Hopping Frogs pond clipart"><rect width="500" height="500" fill="#cdeab5"/><ellipse cx="250" cy="330" rx="190" ry="85" fill="#74bca2"/><ellipse cx="250" cy="325" rx="145" ry="46" fill="#9bd9a7"/><ellipse cx="250" cy="235" rx="92" ry="76" fill="#69bd52"/><circle cx="205" cy="205" r="28" fill="#83ce59"/><circle cx="295" cy="205" r="28" fill="#83ce59"/><circle cx="205" cy="205" r="14" fill="white"/><circle cx="295" cy="205" r="14" fill="white"/><circle cx="205" cy="205" r="6"/><circle cx="295" cy="205" r="6"/><path d="M220 255q30 28 60 0" fill="none" stroke="#294b35" stroke-width="8"/></svg></div><span class="game-name">Hopping Frogs</span><span class="game-blurb">Tag the frogs and freeze them! 5 levels.</span></a></div></section>
-<section class="panel" id="shop" hidden><h2 class="section-title">Lily Pad Shop</h2><p class="note">Tap any item bubble to buy it with coins in your shared player bank.</p><div class="shop-tabs" role="tablist" aria-label="Shop categories"></div><div class="shop-grid" id="shopGrid"></div></section>
-<section class="panel" id="profile" hidden><h2 class="section-title">Your Animal Profile</h2><div class="profile-summary"><div id="selectedAnimal"></div><div><div id="profileName">Enter your username to load your profile.</div><div id="profileAnimalName">No animal selected</div></div></div><p class="profile-hint">Choose a free common animal, or unlock a rare or legendary friend with your coins.</p><div class="profile-tabs" role="tablist" aria-label="Animal rarity"><button type="button" aria-selected="true" onclick="showAnimals('Common',this)">Common · Free</button><button type="button" aria-selected="false" onclick="showAnimals('Rare',this)">Rare</button><button type="button" aria-selected="false" onclick="showAnimals('Legendary',this)">Legendary</button></div><div id="animalGrid" class="animal-grid"></div></section></main>
+<section class="panel" id="shop" hidden>
+<h2 class="section-title" id="townTitle">Lily Pad Town</h2>
+<p class="note" id="townNote" aria-live="polite">Tap a shop and your character will hop inside to buy things!</p>
+<div class="town-map" id="townMap">
+<svg class="town-bg" viewBox="0 0 400 470" preserveAspectRatio="none" aria-hidden="true">
+<rect width="400" height="470" fill="#a9df9a"/>
+<path d="M0 0h400v34Q300 50 200 34T0 36Z" fill="#9bd9a7"/>
+<g fill="#8fd18a" opacity=".8"><ellipse cx="60" cy="300" rx="50" ry="18"/><ellipse cx="340" cy="160" rx="46" ry="16"/><ellipse cx="200" cy="440" rx="70" ry="16"/></g>
+<g>
+<rect x="190" y="14" width="10" height="50" rx="4" fill="#8a684d"/>
+<circle cx="195" cy="20" r="26" fill="#5fae57" stroke="#3f7f45" stroke-width="3"/>
+<circle cx="178" cy="28" r="14" fill="#6fbf60"/><circle cx="212" cy="28" r="14" fill="#6fbf60"/>
+</g>
+<g>
+<rect x="8" y="196" width="8" height="36" rx="3" fill="#8a684d"/>
+<circle cx="12" cy="194" r="18" fill="#5fae57" stroke="#3f7f45" stroke-width="3"/>
+</g>
+<g>
+<rect x="384" y="196" width="8" height="36" rx="3" fill="#8a684d"/>
+<circle cx="388" cy="194" r="18" fill="#5fae57" stroke="#3f7f45" stroke-width="3"/>
+</g>
+<path d="M0 226H400V262H0Z" fill="#e8d3a3"/>
+<path d="M0 226H400M0 262H400" stroke="#c9ad78" stroke-width="3"/>
+<g fill="#c9ad78"><ellipse cx="30" cy="244" rx="7" ry="4"/><ellipse cx="90" cy="244" rx="7" ry="4"/><ellipse cx="150" cy="244" rx="7" ry="4"/><ellipse cx="210" cy="244" rx="7" ry="4"/><ellipse cx="270" cy="244" rx="7" ry="4"/><ellipse cx="330" cy="244" rx="7" ry="4"/><ellipse cx="385" cy="244" rx="7" ry="4"/></g>
+<ellipse cx="80" cy="420" rx="74" ry="40" fill="#74bca2" stroke="#4f9a86" stroke-width="3"/>
+<ellipse cx="80" cy="418" rx="56" ry="27" fill="#8fd0b6"/>
+<g stroke="#3f8f4f" stroke-width="2">
+<path d="M50 414a16 12 0 1 0 6-9l-6 9" fill="#5fbf62"/>
+<path d="M104 430a18 12 0 1 0 7-9l-7 9" fill="#5fbf62"/>
+</g>
+<g><circle cx="92" cy="404" r="6" fill="#f6a8c8"/><circle cx="98" cy="400" r="5" fill="#fbd0e2"/><circle cx="86" cy="400" r="5" fill="#fbd0e2"/><circle cx="92" cy="402" r="3" fill="#ffdf83"/></g>
+<g fill="#f7a8c4" stroke="#d8749a" stroke-width="1.5"><circle cx="250" cy="300" r="5"/><circle cx="330" cy="300" r="5"/><circle cx="370" cy="440" r="5"/><circle cx="200" cy="300" r="4"/></g>
+<g fill="#fff9db"><circle cx="250" cy="300" r="1.8"/><circle cx="330" cy="300" r="1.8"/><circle cx="370" cy="440" r="1.8"/></g>
+<g>
+<rect x="352" y="300" width="5" height="34" fill="#8a684d"/>
+<rect x="336" y="282" width="40" height="22" rx="4" fill="#fff9db" stroke="#8a684d" stroke-width="2.5"/>
+<text x="356" y="297" text-anchor="middle" font-size="10" font-weight="900" fill="#124e46" font-family="system-ui,sans-serif">Town</text>
+</g>
+</svg>
+<div class="town-walker" id="townWalker" aria-hidden="true"></div>
+</div>
+<div class="town-controls" id="townControls">
+<button type="button" id="walkLeft" aria-label="Hop left">◀</button>
+<button type="button" id="enterShop" class="enter-btn">🚪 Go inside</button>
+<button type="button" id="walkRight" aria-label="Hop right">▶</button>
+</div>
+<p class="note town-keys">Tip: tap a shop, or use ◀ ▶ and the arrow keys to hop along the street.</p>
+<div class="shop-inside" id="shopInside" hidden>
+<div class="inside-bar">
+<button type="button" id="leaveShop" class="leave-btn">⬅ Back to the street</button>
+<strong id="insideTitle" class="inside-title"></strong>
+<span class="inside-coins" id="insideCoins">🪙 —</span>
+</div>
+<div class="shop-room" id="shopRoom">
+<svg class="room-bg" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true">
+<rect width="400" height="230" fill="#fbe9c4"/>
+<g stroke="#efd7a6" stroke-width="2"><path d="M0 30H400M0 60H400M0 90H400M0 120H400"/></g>
+<rect y="160" width="400" height="70" fill="#d9a86c"/>
+<g stroke="#c08d52" stroke-width="2"><path d="M0 182H400M0 206H400M60 160v22M150 182v24M250 160v22M340 182v24M100 206v24M300 206v24"/></g>
+<rect y="156" width="400" height="6" fill="#b9854e"/>
+<rect x="18" y="18" width="70" height="56" rx="8" fill="#bfe6f5" stroke="#8a684d" stroke-width="5"/>
+<path d="M53 18v56M18 46h70" stroke="#8a684d" stroke-width="3"/>
+<circle cx="70" cy="32" r="8" fill="#fff6c2"/>
+<g id="roomShelves">
+<rect x="236" y="22" width="150" height="7" rx="2" fill="#a4714a"/>
+<rect x="236" y="70" width="150" height="7" rx="2" fill="#a4714a"/>
+<rect x="236" y="118" width="150" height="7" rx="2" fill="#a4714a"/>
+</g>
+<g>
+<rect x="118" y="132" width="170" height="62" rx="8" fill="#b5794a" stroke="#7d5230" stroke-width="4"/>
+<rect x="110" y="124" width="186" height="14" rx="6" fill="#d59a63" stroke="#7d5230" stroke-width="3"/>
+<rect x="136" y="150" width="134" height="30" rx="5" fill="#fff9db" opacity=".55"/>
+</g>
+<g id="roomKeeper" transform="translate(348 80) scale(.62)">
+<circle cx="34" cy="26" r="12" fill="#77ce5b" stroke="#315f52" stroke-width="3"/>
+<circle cx="62" cy="26" r="12" fill="#77ce5b" stroke="#315f52" stroke-width="3"/>
+<circle cx="34" cy="26" r="6" fill="white"/><circle cx="62" cy="26" r="6" fill="white"/>
+<circle cx="35" cy="27" r="3"/><circle cx="63" cy="27" r="3"/>
+<ellipse cx="48" cy="52" rx="34" ry="28" fill="#69bd52" stroke="#315f52" stroke-width="3"/>
+<ellipse cx="48" cy="62" rx="20" ry="15" fill="#b6e58f"/>
+<circle cx="40" cy="48" r="3.5" fill="#243b35"/><circle cx="56" cy="48" r="3.5" fill="#243b35"/>
+<path d="M39 57q9 8 18 0" fill="none" stroke="#315f52" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="32" cy="55" r="3.5" fill="#ef91a8" opacity=".8"/><circle cx="64" cy="55" r="3.5" fill="#ef91a8" opacity=".8"/>
+<path d="M20 70q28 18 56 0v22H20Z" fill="#f4bd63" stroke="#a4714a" stroke-width="2.5"/>
+</g>
+</svg>
+<div class="room-shelf-items" id="roomShelfItems" aria-hidden="true"></div>
+<div class="room-sign" id="roomSign"></div>
+<div class="inside-walker" id="insideWalker" aria-hidden="true"><span class="hearts">💖</span></div>
+</div>
+<p class="note inside-note" id="insideNote">Tap an item on the shelves to buy it!</p>
+<div class="shop-grid shelves" id="shopGrid"></div>
+<div class="inside-bar bottom-bar"><button type="button" id="leaveShopBottom" class="leave-btn">⬅ Back to the street</button></div>
+</div>
+</section>
+<section class="panel" id="profile" hidden>
+<h2 class="section-title">Your Animal Profile</h2>
+<div class="profile-summary">
+<div id="selectedAnimal">
+</div>
+<div class="profile-details">
+<div id="profileName" class="pname">Enter your username to load your profile.</div>
+<div id="profileAnimalName">No animal selected</div>
+<div class="profile-stats" id="profileStats" hidden>
+<span id="profileCoins">🪙 0 coins</span>
+<span id="profileOwnedCount">🐾 0 characters owned</span>
+<span id="profileItemsCount">🛍️ 0 shop items owned</span>
+</div>
+</div>
+</div>
+<p class="profile-hint">Choose a free common animal, or unlock a rare or legendary friend with your coins. Your character also walks around Lily Pad Town!</p>
+<div class="profile-tabs" role="tablist" aria-label="Animal rarity">
+<button type="button" aria-selected="true" onclick="showAnimals('Common',this)">Common · Free</button>
+<button type="button" aria-selected="false" onclick="showAnimals('Rare',this)">Rare · 45 coins</button>
+<button type="button" aria-selected="false" onclick="showAnimals('Legendary',this)">Legendary · 120 coins</button>
+</div>
+<div id="animalGrid" class="animal-grid">
+</div>
+</section>
+</main>
 <script>
 const KEY='katiesCakesProfilesV1';let activeCategory='Clothing',activeRarity='Common';const itemCategories={'Clothing':['Lily T-shirt','Pond Hoodie','Daisy Dress','Frog Raincoat','Berry Sweater','Starry Tunic','Water Lily Top','Cloud Cardigan','Puddle Poncho','Garden Overalls','Bumblebee Tee','Moonlight Dress','Cozy Vest','Picnic Blouse','Marshmallow Coat','Tadpole Jersey','Sunshine Jumper','Mossy Cape','Petal Kimono','Rainbow Jacket'],'Pants and Skirts':['Lily Leggings','Daisy Skirt','Puddle Shorts','Garden Trousers','Berry Tutu','Mossy Jeans','Cloudy Culottes','Pond Joggers','Petal Skirt','Rain Boots Pants','Sunbeam Shorts','Froglet Overalls','Starry Slacks','Meadow Maxi Skirt','Comfy Bloomers','Ripple Pants','Picnic Skort','Moonbeam Trousers','Watercress Skirt','Rainbow Flares'],'Headwear':['Lily Pad Cap','Daisy Crown','Rainy Day Hat','Frog Beanie','Berry Beret','Sunhat','Star Headband','Mushroom Cap','Petal Tiara','Cozy Earflap Hat','Pond Visor','Flower Bonnet','Cloud Cap','Acorn Hat','Rainbow Headband','Marshmallow Beret','Garden Bucket Hat','Moon Crown','Bumblebee Antennae','Tadpole Topper'],'Accessories':['Lily Backpack','Daisy Brooch','Pond Satchel','Berry Scarf','Star Glasses','Tiny Umbrella','Frog Tote','Petal Necklace','Mushroom Purse','Cloud Mittens','Garden Pin','Rainbow Watch','Acorn Charm','Sunshine Belt','Moon Bag','Puddle Boots','Bumblebee Wings','Picnic Basket','Flower Bracelet','Cozy Socks'],'Plushies':['Froggy Plush','Lily Pad Pal','Daisy Cuddle','Tadpole Plush','Mushroom Buddy','Berry Frog','Sleepy Toad','Pond Duckling','Tiny Turtle','Cloud Lamb','Starry Axolotl','Bumblebee Bear','Marshmallow Cat','Garden Snail','Rainbow Kappa','Acorn Mouse','Moon Bunny','Puddle Otter','Petal Dragon','Cozy Capybara']};const costs=[8,12,15,10,18,14,9,16,11,20,13,17,7,22,19,6,24,25,5,21];
 const animals={Common:['Bunny','Kitten','Puppy','Fox','Bear Cub','Deer','Hedgehog','Otter','Duckling','Panda','Koala','Raccoon','Squirrel','Lamb','Mouse','Turtle','Penguin','Hamster','Fawn','Frog'],Rare:['Red Panda','Arctic Fox','Fennec Fox','Snow Leopard','Baby Elephant','Red Squirrel','Sea Otter','White Tiger','Alpaca','Hummingbird'],Legendary:['Starlight Dragon','Crystal Phoenix']};const rareCost=45,legendCost=120;
-function bankKey(){return document.getElementById('playerName').value.trim().replace(/\s+/g,' ').toLocaleLowerCase()}function readProfiles(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch{return {}}}function writeProfiles(p){localStorage.setItem(KEY,JSON.stringify(p))}function getProfile(){return readProfiles()[bankKey()]||null}function loadBank(){const p=getProfile();document.getElementById('coinBalance').textContent=p?`${p.name}'s Bank — Coins: ${Math.floor(Number(p.balance)||0)}`:'Coins: profile not found; create/load it in Katie\'s Cakes first';renderShop();renderAnimals();renderProfile()}
+function bankKey(){return document.getElementById('playerName').value.trim().replace(/\s+/g,' ').toLocaleLowerCase()}function readProfiles(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}}function writeProfiles(p){localStorage.setItem(KEY,JSON.stringify(p))}function getProfile(){return readProfiles()[bankKey()]||null}function loadBank(){const p=getProfile();document.getElementById('coinBalance').textContent=p?`${p.name}'s Bank — Coins: ${Math.floor(Number(p.balance)||0)}`:'Coins: profile not found; create/load it in Katie\'s Cakes first';renderShop();renderAnimals();renderProfile()}
 function showPanel(id,tab){document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);document.querySelectorAll('header [role=tab]').forEach(t=>t.setAttribute('aria-selected',String(t===tab)));if(id==='shop')renderShop();if(id==='profile'){renderAnimals();renderProfile()}}
-const shopTabs=document.querySelector('.shop-tabs');Object.keys(itemCategories).forEach((cat,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=cat;b.setAttribute('aria-selected',String(i===0));b.onclick=()=>{activeCategory=cat;shopTabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));renderShop()};shopTabs.append(b)});
+
+/* ---- Lily Pad Town ---- */
+const townShops=[
+{cat:'Clothing',label:'Clothing',x:17,y:42,door:17,roof:'#ef91a8',wall:'#fff1d6',icon:'shirt'},
+{cat:'Pants and Skirts',label:'Pants & Skirts',x:50,y:42,door:50,roof:'#8abde0',wall:'#eef6ff',icon:'pants'},
+{cat:'Headwear',label:'Headwear',x:83,y:42,door:83,roof:'#f4bd63',wall:'#fff6dc',icon:'hat'},
+{cat:'Accessories',label:'Accessories',x:62,y:96,door:62,roof:'#b49add',wall:'#f6efff',icon:'bag'},
+{cat:'Plushies',label:'Plushies',x:86,y:96,door:86,roof:'#8ccf8b',wall:'#f1ffe6',icon:'plush'}
+];
+const STREET=55.5;
+let walkerX=38,insideCat=null,walking=false,walkToken=0;
+const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function buildingSvg(s){
+const icons={shirt:'<path d="M50 62l8 5 8-5 10 8-6 8-4-3v22H50V75l-4 3-6-8z" fill="#ef91a8" stroke="#315f52" stroke-width="2.5" stroke-linejoin="round"/>',
+pants:'<path d="M48 60h28l-3 14 7 24H66l-4-16-4 16H44l7-24z" fill="#8abde0" stroke="#315f52" stroke-width="2.5" stroke-linejoin="round"/>',
+hat:'<path d="M42 80q3-20 20-20t20 20z" fill="#f4bd63" stroke="#315f52" stroke-width="2.5"/><path d="M36 80h52" stroke="#315f52" stroke-width="4" stroke-linecap="round"/>',
+bag:'<rect x="44" y="68" width="36" height="30" rx="5" fill="#b49add" stroke="#315f52" stroke-width="2.5"/><path d="M52 68q10-16 20 0" fill="none" stroke="#315f52" stroke-width="2.5"/>',
+plush:'<circle cx="62" cy="84" r="15" fill="#8ccf8b" stroke="#315f52" stroke-width="2.5"/><circle cx="52" cy="70" r="6" fill="#8ccf8b" stroke="#315f52" stroke-width="2.5"/><circle cx="72" cy="70" r="6" fill="#8ccf8b" stroke="#315f52" stroke-width="2.5"/>'};
+return `<svg viewBox="0 0 124 120" aria-hidden="true">
+<rect x="12" y="48" width="100" height="70" rx="4" fill="${s.wall}" stroke="#7d5230" stroke-width="3.5"/>
+<path d="M4 52 22 18h80l18 34z" fill="${s.roof}" stroke="#7d5230" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M6 52q7 12 14 0 7 12 14 0 7 12 14 0 7 12 14 0 7 12 14 0 7 12 14 0 7 12 14 0 7 12 14 0 7 12 14 0" fill="#fff9db" stroke="#7d5230" stroke-width="2.5"/>
+<rect x="20" y="66" width="24" height="22" rx="3" fill="#bfe6f5" stroke="#7d5230" stroke-width="2.5"/>
+<rect x="80" y="66" width="24" height="22" rx="3" fill="#bfe6f5" stroke="#7d5230" stroke-width="2.5"/>
+<g class="b-door"><path d="M50 118V96a12 12 0 0 1 24 0v22z" fill="#a4714a" stroke="#7d5230" stroke-width="3"/><circle cx="69" cy="107" r="2" fill="#ffdf83"/></g>
+${icons[s.icon]}
+</svg>`}
+function frogWalkerSvg(){return `<svg viewBox="0 0 80 80" role="img" aria-label="Frog">
+<ellipse cx="24" cy="70" rx="12" ry="6" fill="#5fae57" stroke="#315f52" stroke-width="3"/>
+<ellipse cx="56" cy="70" rx="12" ry="6" fill="#5fae57" stroke="#315f52" stroke-width="3"/>
+<circle cx="26" cy="24" r="12" fill="#77ce5b" stroke="#315f52" stroke-width="3"/>
+<circle cx="54" cy="24" r="12" fill="#77ce5b" stroke="#315f52" stroke-width="3"/>
+<circle cx="26" cy="24" r="6" fill="white"/><circle cx="54" cy="24" r="6" fill="white"/>
+<circle cx="27" cy="25" r="3"/><circle cx="55" cy="25" r="3"/>
+<ellipse cx="40" cy="46" rx="30" ry="25" fill="#69bd52" stroke="#315f52" stroke-width="3"/>
+<ellipse cx="40" cy="54" rx="18" ry="13" fill="#b6e58f"/>
+<path d="M30 46q10 9 20 0" fill="none" stroke="#315f52" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="22" cy="44" r="4" fill="#ef91a8" opacity=".8"/><circle cx="58" cy="44" r="4" fill="#ef91a8" opacity=".8"/>
+</svg>`}
+function walkerSvg(){const p=getProfile(),name=p&&p.profileAnimal;if(!name||name==='Frog')return frogWalkerSvg();const idx=animals.Common.concat(animals.Rare,animals.Legendary).indexOf(name);return animalSvg(name,Math.max(idx,0))}
+function renderWalkers(){const html='<span class="walker-shadow"></span><span class="walker-art">'+walkerSvg()+'</span>';document.getElementById('townWalker').innerHTML=html;document.getElementById('insideWalker').innerHTML='<span class="walker-shadow"></span><span class="walker-art">'+html.split('walker-art">')[1]+'<span class="hearts">💖</span>'}
+function placeWalker(x,y){const w=document.getElementById('townWalker');w.style.left=x+'%';w.style.top=y+'%'}
+function faceWalker(dx){const art=document.querySelector('#townWalker .walker-art');if(art&&dx)art.classList.toggle('flip',dx<0)}
+const sleep=ms=>new Promise(r=>setTimeout(r,reduceMotion?0:ms));
+async function hopTo(x,y,token){if(token!==walkToken)return false;const w=document.getElementById('townWalker');faceWalker(x-walkerX);w.classList.add('hopping');const dist=Math.abs(x-walkerX)+Math.abs(y-parseFloat(w.style.top||STREET));const dur=Math.max(250,Math.min(1100,dist*16));w.style.transitionDuration=(reduceMotion?0:dur)+'ms';placeWalker(x,y);walkerX=x;await sleep(dur+30);if(token!==walkToken)return false;return true}
+async function walkToShop(s,token){const w=document.getElementById('townWalker');const curTop=parseFloat(w.style.top||STREET);if(Math.abs(curTop-STREET)>0.5){if(!await hopTo(walkerX,STREET,token))return false}if(!await hopTo(s.door,STREET,token))return false;if(!await hopTo(s.door,s.y+1.5,token))return false;w.classList.remove('hopping');return true}
+function setTownNote(t){document.getElementById('townNote').textContent=t}
+async function enterBuilding(cat){if(walking||insideCat)return;const s=townShops.find(t=>t.cat===cat);if(!s)return;walking=true;const token=++walkToken;document.getElementById('status').textContent='';setTownNote('Hopping to the '+s.label+' shop…');const ok=await walkToShop(s,token);walking=false;if(!ok)return;openInside(cat)}
+function openInside(cat){insideCat=cat;activeCategory=cat;const s=townShops.find(t=>t.cat===cat);document.getElementById('townMap').hidden=true;document.getElementById('townControls').hidden=true;document.querySelector('.town-keys').hidden=true;document.getElementById('shopInside').hidden=false;document.getElementById('insideTitle').textContent=s.label+' Shop';document.getElementById('roomSign').textContent=s.label;document.getElementById('townTitle').textContent='Inside the '+s.label+' Shop';setTownNote('');renderShop();document.getElementById('leaveShop').focus({preventScroll:true});}
+async function leaveShop(){if(!insideCat||walking)return;const s=townShops.find(t=>t.cat===insideCat);insideCat=null;document.getElementById('shopInside').hidden=true;document.getElementById('townMap').hidden=false;document.getElementById('townControls').hidden=false;document.querySelector('.town-keys').hidden=false;document.getElementById('townTitle').textContent='Lily Pad Town';setTownNote('Tap a shop and your character will hop inside to buy things!');walkerX=s.door;placeWalker(s.door,s.y+1.5);highlightNear();const token=++walkToken;walking=true;await sleep(350);if(token===walkToken){await hopTo(s.door,STREET,token)}walking=false;document.getElementById('townWalker').classList.remove('hopping');highlightNear();const b=document.querySelector(`.town-building[data-cat="${CSS.escape(s.cat)}"]`);if(b)b.focus({preventScroll:true})}
+function nearestShop(){let best=null,bd=1e9;townShops.forEach(s=>{const d=Math.abs(s.door-walkerX);if(d<bd){bd=d;best=s}});return best}
+function highlightNear(){const n=nearestShop();document.querySelectorAll('.town-building').forEach(b=>b.classList.toggle('near',!!n&&b.dataset.cat===n.cat&&Math.abs(n.door-walkerX)<=12));const e=document.getElementById('enterShop');e.textContent=n&&Math.abs(n.door-walkerX)<=12?'🚪 Go inside '+n.label:'🚪 Go inside'}
+async function stepWalker(dir){if(walking||insideCat)return;const token=++walkToken;walking=true;const w=document.getElementById('townWalker');if(Math.abs(parseFloat(w.style.top||STREET)-STREET)>0.5)await hopTo(walkerX,STREET,token);await hopTo(Math.max(6,Math.min(94,walkerX+dir*12)),STREET,token);w.classList.remove('hopping');walking=false;highlightNear()}
+function buildTown(){const map=document.getElementById('townMap');townShops.forEach(s=>{const b=document.createElement('button');b.type='button';b.className='town-building';b.dataset.cat=s.cat;b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label','Go inside the '+s.label+' shop');b.innerHTML=buildingSvg(s)+`<span class="town-sign">${s.label}</span><span class="town-owned" hidden></span>`;b.onclick=()=>enterBuilding(s.cat);map.append(b)});renderWalkers();placeWalker(walkerX,STREET);highlightNear();
+document.getElementById('walkLeft').onclick=()=>stepWalker(-1);document.getElementById('walkRight').onclick=()=>stepWalker(1);
+document.getElementById('enterShop').onclick=()=>{const n=nearestShop();if(n&&Math.abs(n.door-walkerX)<=12)enterBuilding(n.cat);else if(n){document.getElementById('status').textContent='Hop closer to a shop door first, or just tap the shop!';enterBuilding(n.cat)}};
+document.getElementById('leaveShop').onclick=leaveShop;document.getElementById('leaveShopBottom').onclick=leaveShop;
+map.addEventListener('click',e=>{if(e.target.closest('.town-building')||walking||insideCat)return;const r=map.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100;const dir=x-walkerX;if(Math.abs(dir)<2)return;const token=++walkToken;walking=true;(async()=>{const w=document.getElementById('townWalker');if(Math.abs(parseFloat(w.style.top||STREET)-STREET)>0.5)await hopTo(walkerX,STREET,token);await hopTo(Math.max(6,Math.min(94,x)),STREET,token);w.classList.remove('hopping');walking=false;highlightNear()})()});
+document.addEventListener('keydown',e=>{if(document.getElementById('shop').hidden)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;if(insideCat){if(e.key==='Escape'){e.preventDefault();leaveShop()}return}if(e.key==='ArrowLeft'){e.preventDefault();stepWalker(-1)}else if(e.key==='ArrowRight'){e.preventDefault();stepWalker(1)}else if((e.key==='ArrowUp'||e.key==='Enter')&&!(t&&t.classList&&t.classList.contains('town-building')&&e.key==='Enter')){const n=nearestShop();if(n&&Math.abs(n.door-walkerX)<=12){e.preventDefault();enterBuilding(n.cat)}}});
+}
+function happyHop(){const w=document.getElementById('insideWalker');w.classList.remove('happy');void w.offsetWidth;w.classList.add('happy');setTimeout(()=>w.classList.remove('happy'),1300)}
+function updateTownInfo(){const p=getProfile();document.querySelectorAll('.town-building').forEach(b=>{const s=townShops.find(t=>t.cat===b.dataset.cat),tag=b.querySelector('.town-owned');if(!p){tag.hidden=true;return}const owned=p.ownedItems||[],n=itemCategories[s.cat].filter(x=>owned.includes(x)).length;tag.hidden=false;tag.textContent=`${n}/${itemCategories[s.cat].length} owned`});document.getElementById('insideCoins').textContent=p?`🪙 ${Math.floor(Number(p.balance)||0)}`:'🪙 —';renderWalkers()}
+
 function shopArt(cat,i){const colors=['#ef91a8','#8ccf8b','#f4bd63','#8abde0','#b49add'],color=colors[(i+Object.keys(itemCategories).indexOf(cat))%colors.length];let d=cat==='Clothing'?'M30 14l10 6 9-6 12 10-7 9-5-4v30H28V29l-5 4-7-9z':cat==='Pants and Skirts'?(i%2?'M25 14h30l-4 18 9 31H44l-5-22-7 22H16l10-31z':'M26 14h28l-3 18 13 31H16l13-31z'):cat==='Headwear'?'M16 48q2-27 24-27t24 27z':cat==='Accessories'?'M18 23h44v42H18z':'M40 20a22 22 0 1 0 0 44a22 22 0 1 0 0-44';return `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#e8f5d6"/><path d="${d}" fill="${color}" stroke="#315f52" stroke-width="3" stroke-linejoin="round"/></svg>`}
-function renderShop(){const grid=document.getElementById('shopGrid');if(!grid)return;grid.replaceChildren();const p=getProfile(),owned=p?(p.ownedItems||[]):[];itemCategories[activeCategory].forEach((name,i)=>{const price=costs[(i+Object.keys(itemCategories).indexOf(activeCategory)*3)%costs.length],card=document.createElement('article');card.className='shop-item';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`Buy ${name} for ${price} coins`);card.innerHTML=shopArt(activeCategory,i)+'<div class="shop-name"></div>'+`<div class="shop-price">${price} coins</div><button type="button" tabindex="-1" aria-hidden="true">${owned.includes(name)?'Owned':'Buy'}</button>`;card.querySelector('.shop-name').textContent=name;card.onclick=()=>buyShopItem(name,price);card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();buyShopItem(name,price)}};grid.append(card)})}
-function buyShopItem(name,price){const status=document.getElementById('status'),key=bankKey();if(!key){status.textContent='Enter your username in Player bank first.';return}const all=readProfiles(),p=all[key];if(!p){status.textContent='No saved profile for that username. Create/load it in Katie\'s Cakes first.';return}p.ownedItems=p.ownedItems||[];if(p.ownedItems.includes(name)){status.textContent=`You already own ${name}.`;return}const balance=Math.floor(Number(p.balance)||0);if(balance<price){status.textContent=`Not enough coins: ${name} costs ${price}; you have ${balance}.`;return}p.balance=balance-price;p.ownedItems.push(name);saveAndRefresh(all,p,`Bought ${name} for ${price} coins!`)}
+function renderShop(){updateTownInfo();const grid=document.getElementById('shopGrid');if(!grid)return;grid.replaceChildren();const shelf=document.getElementById('roomShelfItems');shelf.replaceChildren();const p=getProfile(),owned=p?(p.ownedItems||[]):[];itemCategories[activeCategory].forEach((name,i)=>{const price=costs[(i+Object.keys(itemCategories).indexOf(activeCategory)*3)%costs.length],card=document.createElement('article');card.className='shop-item';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`Buy ${name} for ${price} coins`);card.innerHTML=shopArt(activeCategory,i)+'<div class="shop-name"></div>'+`<div class="shop-price">${price} coins</div><button type="button" tabindex="-1" aria-hidden="true">${owned.includes(name)?'Owned':'Buy'}</button>`;card.querySelector('.shop-name').textContent=name;if(owned.includes(name))card.classList.add('is-owned');if(i<9){const d=document.createElement('span');const col=i%3,row=Math.floor(i/3);d.style.left=(16.7+col*33.3)+'%';d.style.top=([56,115,163][row]/230*100)+'%';d.innerHTML=shopArt(activeCategory,i);shelf.append(d)}card.onclick=()=>buyShopItem(name,price);card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();buyShopItem(name,price)}};grid.append(card)})}
+function buyShopItem(name,price){const status=document.getElementById('status'),key=bankKey();if(!key){status.textContent='Enter your username in Player bank first.';return}const all=readProfiles(),p=all[key];if(!p){status.textContent='No saved profile for that username. Create/load it in Katie\'s Cakes first.';return}p.ownedItems=p.ownedItems||[];if(p.ownedItems.includes(name)){status.textContent=`You already own ${name}.`;return}const balance=Math.floor(Number(p.balance)||0);if(balance<price){status.textContent=`Not enough coins: ${name} costs ${price}; you have ${balance}.`;return}p.balance=balance-price;p.ownedItems.push(name);saveAndRefresh(all,p,`Bought ${name} for ${price} coins!`);happyHop()}
 function animalSvg(name,index,locked=false){const colors=['#f2a6b8','#efc56d','#a5d98d','#93cde0','#bc9cdb','#f49d72','#d2ad85','#f3e7cf'];const c=colors[index%colors.length];if(locked)return `<svg class="animal-art" viewBox="0 0 100 100" role="img" aria-label="Mystery animal silhouette"><circle cx="50" cy="50" r="46" fill="#d5e5c4"/><ellipse cx="50" cy="58" rx="26" ry="24" fill="#8ba18a"/><circle cx="33" cy="35" r="14" fill="#8ba18a"/><circle cx="67" cy="35" r="14" fill="#8ba18a"/><circle cx="50" cy="53" r="24" fill="#8ba18a"/><text x="50" y="65" text-anchor="middle" font-size="36" font-weight="900" fill="#fff9db">?</text></svg>`;let ears=name.match(/Bunny|Fox|Fennec|Fawn|Deer|Mouse|Squirrel|Hamster|Kitten|Cat|Panda|Koala|Bear|Tiger|Leopard|Dragon|Phoenix|Hedgehog|Raccoon|Lamb|Alpaca|Puppy/)?'pointed':'round';let earSvg=ears==='pointed'?`<path d="M28 42 21 15Q37 17 42 38M58 38Q63 17 79 15L72 42" fill="${c}" stroke="#315f52" stroke-width="3" stroke-linejoin="round"/>`:`<circle cx="30" cy="39" r="14" fill="${c}" stroke="#315f52" stroke-width="3"/><circle cx="70" cy="39" r="14" fill="${c}" stroke="#315f52" stroke-width="3"/>`;let feature=name.includes('Deer')||name.includes('Fawn')?'<path d="M38 27 33 12m0 8-7-5m41 12 5-15m0 8 7-5" stroke="#765c3a" stroke-width="3" fill="none"/>':name.includes('Dragon')?'<path d="M34 33 25 14l20 12m21 7 9-19-20 12" fill="#8d74d4" stroke="#315f52" stroke-width="3"/>':name.includes('Phoenix')?'<path d="M30 42 15 24l21 8m28 10 21-18-15 25" fill="#ef8d56" stroke="#315f52" stroke-width="3"/>':'';return `<svg class="animal-art" viewBox="0 0 100 100" role="img" aria-label="Cute clipart of a ${name}"><circle cx="50" cy="50" r="47" fill="#e8f5d6"/>${feature}${earSvg}<ellipse cx="50" cy="60" rx="29" ry="27" fill="${c}" stroke="#315f52" stroke-width="3"/><ellipse cx="39" cy="56" rx="4" ry="6" fill="#243b35"/><ellipse cx="61" cy="56" rx="4" ry="6" fill="#243b35"/><ellipse cx="50" cy="65" rx="5" ry="3.5" fill="#315f52"/><path d="M43 72q7 7 14 0" fill="none" stroke="#315f52" stroke-width="2.5" stroke-linecap="round"/><circle cx="33" cy="66" r="4" fill="#ef91a8" opacity=".8"/><circle cx="67" cy="66" r="4" fill="#ef91a8" opacity=".8"/></svg>`}
 function showAnimals(rarity,button){activeRarity=rarity;document.querySelectorAll('.profile-tabs button').forEach(b=>b.setAttribute('aria-selected',String(b===button)));renderAnimals()}
-function renderAnimals(){const grid=document.getElementById('animalGrid');if(!grid)return;grid.replaceChildren();const p=getProfile(),owned=p?(p.ownedAnimals||['Bunny']):[],selected=p?.profileAnimal||'Bunny';animals[activeRarity].forEach((name,i)=>{const cost=activeRarity==='Common'?0:activeRarity==='Rare'?rareCost:legendCost,locked=activeRarity==='Legendary'&&!owned.includes(name),card=document.createElement('button');card.type='button';card.className='animal-card'+(selected===name?' selected':'')+(locked?' locked':'');card.setAttribute('aria-label',locked?'Mystery legendary animal. Unlock for '+cost+' coins':name+(cost?'; '+cost+' coins':' free'));card.innerHTML=animalSvg(name,i,locked)+`<span class="animal-name">${locked?'Mystery '+(i+1):name}</span><span class="animal-cost">${owned.includes(name)?(selected===name?'Selected':'Owned'):cost===0?'Free':cost+' coins'}</span>`;card.onclick=()=>chooseAnimal(name,cost,locked);grid.append(card)})}
-function renderProfile(){const p=getProfile(),slot=document.getElementById('selectedAnimal');if(!p){slot.innerHTML='';document.getElementById('profileName').textContent='Enter your username to load your profile.';document.getElementById('profileAnimalName').textContent='No animal selected';return}const name=p.profileAnimal||'Bunny';slot.innerHTML=animalSvg(name,animals.Common.concat(animals.Rare,animals.Legendary).indexOf(name));document.getElementById('profileName').textContent=p.name+'\'s profile';document.getElementById('profileAnimalName').textContent='Character: '+name}
-function chooseAnimal(name,cost,locked){const status=document.getElementById('status'),key=bankKey(),all=readProfiles(),p=all[key];if(!p){status.textContent='Load a player profile in the bank first.';return}p.ownedAnimals=p.ownedAnimals||['Bunny'];if(locked){status.textContent='This legendary character is a mystery until you unlock it.';return}if(!p.ownedAnimals.includes(name)){const balance=Math.floor(Number(p.balance)||0);if(balance<cost){status.textContent=`${name} costs ${cost} coins; you have ${balance}.`;return}p.balance=balance-cost;p.ownedAnimals.push(name);status.textContent=`Unlocked ${name} for ${cost} coins!`}else status.textContent=`${name} is now your profile character!`;p.profileAnimal=name;saveAndRefresh(all,p,status.textContent)}
+function renderAnimals(){const grid=document.getElementById('animalGrid');if(!grid)return;grid.replaceChildren();const p=getProfile(),owned=p?(p.ownedAnimals||['Bunny']):[],selected=p?(p.profileAnimal||'Bunny'):'';
+animals[activeRarity].forEach((name,i)=>{const cost=activeRarity==='Common'?0:activeRarity==='Rare'?rareCost:legendCost,isOwned=owned.includes(name)||cost===0,locked=activeRarity==='Legendary'&&!isOwned,card=document.createElement('button');
+card.type='button';
+card.className='animal-card'+(selected===name?' selected':'')+(isOwned?' is-owned':'')+(locked?' locked':'');
+if(selected===name)card.setAttribute('aria-pressed','true');
+card.setAttribute('aria-label',locked?'Mystery legendary animal. Unlock for '+cost+' coins':name+(isOwned?(selected===name?', selected':', owned'):', '+cost+' coins'));
+card.innerHTML=animalSvg(name,i,locked)+`<span class="animal-name">${locked?'Mystery '+(i+1):name}</span><span class="animal-cost">${selected===name?'✓ Selected':isOwned?(cost===0&&!owned.includes(name)?'Free · Choose':'Owned · Choose'):(locked?'🔒 ':'')+cost+' coins'}</span>`+(locked?'<span class="lock-badge" aria-hidden="true">🔒</span>':'');
+card.onclick=()=>chooseAnimal(name,cost);
+grid.append(card)})}
+
+function renderProfile(){const p=getProfile(),slot=document.getElementById('selectedAnimal'),stats=document.getElementById('profileStats');if(!p){slot.innerHTML=frogWalkerSvg();document.getElementById('profileName').textContent=bankKey()?'No saved profile for that username':'Enter your username to load your profile.';document.getElementById('profileAnimalName').textContent='Your town character: Frog';stats.hidden=true;return}
+const name=p.profileAnimal||'Bunny',all=animals.Common.concat(animals.Rare,animals.Legendary),ownedA=(p.ownedAnimals||['Bunny']).filter((n,i,arr)=>arr.indexOf(n)===i),ownedCount=new Set(ownedA.concat(animals.Common)).size;
+slot.innerHTML=name==='Frog'?frogWalkerSvg():animalSvg(name,Math.max(all.indexOf(name),0));document.getElementById('profileName').textContent=p.name+"'s profile";document.getElementById('profileAnimalName').textContent='Character: '+name;
+stats.hidden=false;document.getElementById('profileCoins').textContent='🪙 '+Math.floor(Number(p.balance)||0)+' coins';document.getElementById('profileOwnedCount').textContent='🐾 '+ownedCount+' of '+all.length+' characters';document.getElementById('profileItemsCount').textContent='🛍️ '+(p.ownedItems||[]).length+' shop items'}
+
+function chooseAnimal(name,cost){const status=document.getElementById('status'),key=bankKey(),all=readProfiles(),p=all[key];if(!p){status.textContent=key?"No saved profile for that username. Create/load it in Katie's Cakes first.":'Enter your username in Player bank first.';return}p.ownedAnimals=p.ownedAnimals||['Bunny'];
+if(p.profileAnimal===name||(!p.profileAnimal&&name==='Bunny')){status.textContent=`${name} is already your profile character!`;return}
+const isOwned=p.ownedAnimals.includes(name)||cost===0;
+if(!isOwned){const balance=Math.floor(Number(p.balance)||0);if(balance<cost){status.textContent=`${name} costs ${cost} coins; you have ${balance}.`;return}p.balance=balance-cost;p.ownedAnimals.push(name);status.textContent=`Unlocked ${name} for ${cost} coins! It's now your profile character!`}
+else{if(cost===0&&!p.ownedAnimals.includes(name))p.ownedAnimals.push(name);status.textContent=`${name} is now your profile character!`}
+p.profileAnimal=name;saveAndRefresh(all,p,status.textContent)}
+
 function saveAndRefresh(all,p,message){try{localStorage.setItem(KEY,JSON.stringify(all))}catch{document.getElementById('status').textContent='Could not save your change in this browser.';return}document.getElementById('status').textContent=message;document.getElementById('coinBalance').textContent=`${p.name}'s Bank — Coins: ${Math.floor(Number(p.balance)||0)}`;renderShop();renderAnimals();renderProfile()}
+buildTown();
 window.addEventListener('storage',e=>{if(e.key===KEY)loadBank()});document.getElementById('playerName').addEventListener('change',loadBank);
 </script></body></html>
