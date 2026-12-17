@@ -106,6 +106,27 @@
 .inv-filters{gap:6px}
 .inv-filters button{padding:7px 11px;font-size:.85rem}
 }
+
+/* ---- Wearable outfits ---- */
+.inv-avatar{width:180px;height:200px;overflow:visible;background:#e8f5d6}
+.inv-avatar svg.dressed-avatar{width:100%;height:100%}
+.inv-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inv-actions button{padding:6px 12px;font-size:.85rem;background:#e2f2c5;box-shadow:0 2px 0 #26775e55}
+.inv-hint{font-size:.8rem;font-weight:700;opacity:.85}
+button.inv-card{font:inherit;color:inherit;cursor:pointer;transition:transform .12s}
+button.inv-card:hover,button.inv-card:focus-visible{background:var(--cream);transform:translateY(-2px);outline:3px solid var(--gold)}
+button.inv-card:active{transform:translateY(1px) scale(.97)}
+button.inv-card.is-wearing,button.inv-card.is-wearing:hover{outline:4px solid #3f9d5a;background:#f1ffd9}
+button.inv-card.is-current,button.inv-card.is-current:hover{outline:4px solid #3f9d5a;background:#f1ffd9}
+.inv-wear-badge{position:absolute;top:3px;right:3px;background:#3f9d5a;color:#fffbe1;border-radius:999px;padding:1px 7px;font-size:.68rem;font-weight:900;box-shadow:0 2px 0 #26775e55;white-space:nowrap}
+.inv-card.is-wearing .inv-cat{background:#3f9d5a;color:#fffbe1}
+.profile-summary svg.dressed-avatar{width:130px;height:146px}
+.town-walker{width:17%}
+.inside-walker{width:19%}
+@media(max-width:600px){.inv-avatar{width:140px;height:156px}
+.profile-summary svg.dressed-avatar{width:104px;height:118px}
+.inv-wear-badge{font-size:.58rem;padding:0 5px}
+}
 </style></head><body><header><nav class="topbar" aria-label="Main navigation"><a class="brand" href="#top">🐸 Frogtastic Games!</a><div class="tabs" role="tablist" aria-label="Pond sections"><button role="tab" aria-controls="minigames" aria-selected="true" onclick="showPanel('minigames',this)">Minigames</button><button role="tab" aria-controls="shop" aria-selected="false" onclick="showPanel('shop',this)">Shop</button><button role="tab" aria-controls="inventory" aria-selected="false" onclick="showPanel('inventory',this)">Inventory</button><button role="tab" aria-controls="profile" aria-selected="false" onclick="showPanel('profile',this)">Profile</button></div></nav></header><main id="top"><div class="hero"><h1>Welcome to the pond!</h1><p>Pick a game, hop in, and have a frogtastic time.</p></div><div class="bank"><label for="playerName">Player bank:</label><input id="playerName" placeholder="Enter Username" autocomplete="nickname"><strong id="coinBalance">Coins: enter your username</strong><button type="button" onclick="loadBank()">Load bank</button></div><div class="status" id="status" aria-live="polite"></div>
 <section class="panel" id="minigames"><h2 class="section-title">Pondside Minigames</h2><div class="game-list"><a class="game-card" href="https://froggybella.github.io/Katies-Cakes/" target="_blank" rel="noopener"><div class="game-preview"><svg viewBox="0 0 500 500" role="img" aria-label="Katie's Cakes bakery clipart"><rect width="500" height="500" fill="#ffe4ee"/><path d="M65 220Q250 90 435 220V500H65Z" fill="#fff9e6" stroke="#dc8caf" stroke-width="12"/><rect x="100" y="270" width="300" height="190" rx="30" fill="#ffd2df" stroke="#d888a8" stroke-width="10"/><path d="M100 320Q150 350 200 320T300 320T400 320" fill="none" stroke="white" stroke-width="24"/><circle cx="250" cy="280" r="54" fill="#69bd52"/><circle cx="225" cy="235" r="21" fill="#7acb5e"/><circle cx="275" cy="235" r="21" fill="#7acb5e"/><circle cx="225" cy="235" r="11" fill="white"/><circle cx="275" cy="235" r="11" fill="white"/><circle cx="228" cy="236" r="5"/><circle cx="278" cy="236" r="5"/></svg></div><span class="game-name">Katie's Cakes</span><span class="game-blurb">Bake cakes and earn bakery dollars.</span></a><a class="game-card" href="https://froggybella.github.io/Franny-Frog-House/" target="_blank" rel="noopener"><div class="game-preview"><svg viewBox="0 0 500 500" role="img" aria-label="Franny Frog House cottage clipart"><rect width="500" height="500" fill="#a9dfc2"/><path d="M0 370Q120 330 250 370T500 360V500H0Z" fill="#73a968"/><path d="M110 245 250 125l140 120v180H110Z" fill="#f7d8a6" stroke="#8a684d" stroke-width="12"/><path d="M85 250 250 105l165 145" fill="none" stroke="#bb765f" stroke-width="30"/><rect x="215" y="300" width="70" height="125" rx="8" fill="#a16f4d"/><ellipse cx="250" cy="420" rx="54" ry="39" fill="#61b94d"/><circle cx="228" cy="390" r="17" fill="#77ce5b"/><circle cx="272" cy="390" r="17" fill="#77ce5b"/><circle cx="228" cy="390" r="9" fill="white"/><circle cx="272" cy="390" r="9" fill="white"/><circle cx="230" cy="391" r="4"/><circle cx="274" cy="391" r="4"/></svg></div><span class="game-name">Franny Frog House</span><span class="game-blurb">Do your chores and buy a fancy hat.</span></a><a class="game-card" href="https://froggybella.github.io/Hopping-Frogs/" target="_blank" rel="noopener"><div class="game-preview"><svg viewBox="0 0 500 500" role="img" aria-label="Hopping Frogs pond clipart"><rect width="500" height="500" fill="#cdeab5"/><ellipse cx="250" cy="330" rx="190" ry="85" fill="#74bca2"/><ellipse cx="250" cy="325" rx="145" ry="46" fill="#9bd9a7"/><ellipse cx="250" cy="235" rx="92" ry="76" fill="#69bd52"/><circle cx="205" cy="205" r="28" fill="#83ce59"/><circle cx="295" cy="205" r="28" fill="#83ce59"/><circle cx="205" cy="205" r="14" fill="white"/><circle cx="295" cy="205" r="14" fill="white"/><circle cx="205" cy="205" r="6"/><circle cx="295" cy="205" r="6"/><path d="M220 255q30 28 60 0" fill="none" stroke="#294b35" stroke-width="8"/></svg></div><span class="game-name">Hopping Frogs</span><span class="game-blurb">Tag the frogs and freeze them! 5 levels.</span></a></div></section>
 <section class="panel" id="shop" hidden>
@@ -291,7 +312,7 @@ function frogWalkerSvg(){return `<svg viewBox="0 0 80 80" role="img" aria-label=
 <path d="M30 46q10 9 20 0" fill="none" stroke="#315f52" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="22" cy="44" r="4" fill="#ef91a8" opacity=".8"/><circle cx="58" cy="44" r="4" fill="#ef91a8" opacity=".8"/>
 </svg>`}
-function walkerSvg(){const p=getProfile(),name=p&&p.profileAnimal;if(!name||name==='Frog')return frogWalkerSvg();const idx=animals.Common.concat(animals.Rare,animals.Legendary).indexOf(name);return animalSvg(name,Math.max(idx,0))}
+function walkerSvg(){return dressedAvatarSvg()}
 function renderWalkers(){const html='<span class="walker-shadow"></span><span class="walker-art">'+walkerSvg()+'</span>';document.getElementById('townWalker').innerHTML=html;document.getElementById('insideWalker').innerHTML='<span class="walker-shadow"></span><span class="walker-art">'+html.split('walker-art">')[1]+'<span class="hearts">💖</span>'}
 function placeWalker(x,y){const w=document.getElementById('townWalker');w.style.left=x+'%';w.style.top=y+'%'}
 function faceWalker(dx){const art=document.querySelector('#townWalker .walker-art');if(art&&dx)art.classList.toggle('flip',dx<0)}
@@ -331,9 +352,9 @@ card.innerHTML=animalSvg(name,i,locked)+`<span class="animal-name">${locked?'Mys
 card.onclick=()=>chooseAnimal(name,cost);
 grid.append(card)})}
 
-function renderProfile(){const p=getProfile(),slot=document.getElementById('selectedAnimal'),stats=document.getElementById('profileStats');if(!p){slot.innerHTML=frogWalkerSvg();document.getElementById('profileName').textContent=bankKey()?'No saved profile for that username':'Enter your username to load your profile.';document.getElementById('profileAnimalName').textContent='Your town character: Frog';stats.hidden=true;return}
+function renderProfile(){const p=getProfile(),slot=document.getElementById('selectedAnimal'),stats=document.getElementById('profileStats');if(!p){slot.innerHTML=dressedAvatarSvg();document.getElementById('profileName').textContent=bankKey()?'No saved profile for that username':'Enter your username to load your profile.';document.getElementById('profileAnimalName').textContent='Your town character: Frog';stats.hidden=true;return}
 const name=p.profileAnimal||'Bunny',all=animals.Common.concat(animals.Rare,animals.Legendary),ownedA=(p.ownedAnimals||['Bunny']).filter((n,i,arr)=>arr.indexOf(n)===i),ownedCount=new Set(ownedA.concat(animals.Common)).size;
-slot.innerHTML=name==='Frog'?frogWalkerSvg():animalSvg(name,Math.max(all.indexOf(name),0));document.getElementById('profileName').textContent=p.name+"'s profile";document.getElementById('profileAnimalName').textContent='Character: '+name;
+slot.innerHTML=dressedAvatarSvg();document.getElementById('profileName').textContent=p.name+"'s profile";document.getElementById('profileAnimalName').textContent='Character: '+name;
 stats.hidden=false;document.getElementById('profileCoins').textContent='🪙 '+Math.floor(Number(p.balance)||0)+' coins';document.getElementById('profileOwnedCount').textContent='🐾 '+ownedCount+' of '+all.length+' characters';document.getElementById('profileItemsCount').textContent='🛍️ '+(p.ownedItems||[]).length+' shop items'}
 
 async function chooseAnimal(name,cost){const status=document.getElementById('status'),key=bankKey(),p=getProfile();if(!key){status.textContent='Enter your username in Player bank first.';return}if(!cloudOK||!p){status.textContent="Choosing characters needs the Frogtastic bank. Check your internet and tap Load bank.";return}const owned=p.ownedAnimals||['Bunny'];
@@ -343,35 +364,110 @@ if(!isOwned){const balance=Math.floor(Number(p.balance)||0);if(balance<cost){sta
 try{const {ok,data}=await (isOwned?bankCall('/select-animal',{name:bankName(),animal:name}):bankCall('/buy',{name:bankName(),kind:'animal',item:name}));if(data.player)mirrorCloud(data.player);renderBank();status.textContent=ok?(isOwned?`${name} is now your profile character!`:`Unlocked ${name} for ${data.price} coins! It's now your profile character!`):(data.error||'Could not change your character right now.')}catch{status.textContent="Can't reach the Frogtastic bank right now, so nothing changed. Try again soon."}}
 function saveAndRefresh(all,p,message){try{localStorage.setItem(KEY,JSON.stringify(all))}catch{document.getElementById('status').textContent='Could not save your change in this browser.';return}document.getElementById('status').textContent=message;document.getElementById('coinBalance').textContent=`${p.name}'s Bank — Coins: ${Math.floor(Number(p.balance)||0)}`;renderShop();renderAnimals();renderProfile()}
 
+/* ---- Wearable outfits ---- */
+const wearSlots=['Clothing','Pants and Skirts','Headwear','Accessories','Plushies'];
+function itemColor(cat,i){const colors=['#ef91a8','#8ccf8b','#f4bd63','#8abde0','#b49add'];return colors[(i+Math.max(Object.keys(itemCategories).indexOf(cat),0))%colors.length]}
+function shade(hex,amt){const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt;r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+function getOutfit(p){const out={};if(!p)return out;const eq=p.equippedItems;if(!eq||typeof eq!=='object'||Array.isArray(eq))return out;const owned=invList(p.ownedItems);wearSlots.forEach(slot=>{const n=eq[slot];if(typeof n==='string'&&owned.includes(n)&&itemCategories[slot].includes(n))out[slot]=n});return out}
+function saveOutfit(out){const all=readProfiles(),k=bankKey();if(!k||!all[k])return false;all[k]=Object.assign({},all[k],{equippedItems:out});try{writeProfiles(all)}catch{document.getElementById('status').textContent='Could not save your outfit in this browser.';return false}return true}
+function toggleWear(slot,name){const p=getProfile(),status=document.getElementById('status');if(!p){status.textContent='Enter your username in Player bank first.';return}if(!invList(p.ownedItems).includes(name))return;const out=getOutfit(p),label=invCatLabels[slot]||slot;if(out[slot]===name){delete out[slot];status.textContent=`Took off ${name}.`}else{out[slot]=name;status.textContent=`Now wearing ${name}! (${label})`}if(saveOutfit(out))renderBank()}
+function takeOffAll(){const p=getProfile();if(!p)return;if(saveOutfit({})){renderBank();document.getElementById('status').textContent='All items taken off.'}}
+const WS='#315f52';
+function wearClothing(name,c){const d=shade(c,-35),long=/Dress|Coat|Cape|Kimono|Cardigan|Poncho|Tunic/.test(name),bottom=long?132:120;let s=`<path d="M46 82q14-7 28 0l14 6-6 12-5-3v${bottom-97}H43V97l-5 3-6-12z" fill="${c}" stroke="${WS}" stroke-width="2.5" stroke-linejoin="round"/>`;
+if(/Hoodie/.test(name))s+=`<path d="M48 84q12 12 24 0" fill="none" stroke="${d}" stroke-width="3"/><path d="M56 90v8m8-8v8" stroke="#fff9db" stroke-width="2" stroke-linecap="round"/>`;
+if(/Raincoat|Coat|Jacket|Cardigan|Vest/.test(name))s+=`<path d="M60 86v${bottom-86}" stroke="${d}" stroke-width="2.5"/>`;
+if(/Cape/.test(name))s=`<path d="M44 84 30 134h60L76 84z" fill="${d}" stroke="${WS}" stroke-width="2.5" stroke-linejoin="round"/>`+s;
+if(/Dress|Kimono|Tunic/.test(name))s+=`<path d="M43 ${bottom-6}h34" stroke="${d}" stroke-width="3"/>`;
+if(/Sweater|Jumper|Vest|Cardigan/.test(name))s+=`<path d="M46 112h28" stroke="${d}" stroke-width="2" stroke-dasharray="3 3"/>`;
+if(/Starry/.test(name))s+=`<path d="M60 96l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" fill="#fff3a8" stroke="${d}" stroke-width="1"/>`;
+if(/Bumblebee/.test(name))s+=`<path d="M44 100h32m-32 8h32" stroke="#3a3a2a" stroke-width="3.5"/>`;
+if(/Rainbow/.test(name))s+=`<path d="M44 106h32" stroke="#ef91a8" stroke-width="3"/><path d="M44 111h32" stroke="#8abde0" stroke-width="3"/>`;
+if(/Overalls/.test(name))s+=`<path d="M50 84v14m20-14v14" stroke="${d}" stroke-width="3"/><rect x="53" y="98" width="14" height="10" rx="2" fill="${d}"/>`;
+return `<g class="wear-clothing">${s}</g>`}
+function wearBottom(name,i,c){const d=shade(c,-35),skirt=i%2===0||/Skirt|Tutu|Skort|Bloomers|Culottes/.test(name);let s;
+if(/Overalls/.test(name)){s=`<path d="M43 112h34v34h-13v-18l-4 18h-13v-34z" fill="${c}" stroke="${WS}" stroke-width="2.5" stroke-linejoin="round"/><path d="M43 118h34" stroke="${d}" stroke-width="2"/>`}
+else if(skirt){s=`<path d="M44 112h32l10 22q-26 9-52 0z" fill="${c}" stroke="${WS}" stroke-width="2.5" stroke-linejoin="round"/>`;if(/Tutu/.test(name))s+=`<path d="M36 130q24 10 48 0" stroke="#fff9db" stroke-width="4" fill="none" opacity=".8"/>`}
+else{s=`<path d="M43 112h34v14l3 20H66l-6-18-6 18H40l3-20z" fill="${c}" stroke="${WS}" stroke-width="2.5" stroke-linejoin="round"/>`;if(/Shorts/.test(name))s=`<path d="M43 112h34v20H65l-5-8-5 8H43z" fill="${c}" stroke="${WS}" stroke-width="2.5" stroke-linejoin="round"/>`}
+if(/Rainbow/.test(name))s+=`<circle cx="52" cy="124" r="2.5" fill="#fff3a8"/><circle cx="68" cy="124" r="2.5" fill="#ef91a8"/>`;
+return `<g class="wear-bottom">${s}</g>`}
+function wearHat(name,c){const d=shade(c,-35);let s;
+if(/Crown|Tiara/.test(name))s=`<path d="M42 30 44 12l9 9 7-13 7 13 9-9 2 18z" fill="#ffdf83" stroke="#a4714a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="25" r="2.5" fill="${c}"/>`;
+else if(/Headband|Antennae/.test(name)){s=`<path d="M36 32q24-20 48 0" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;if(/Antennae/.test(name))s+=`<path d="M52 20q-4-10-10-12m26 12q4-10 10-12" stroke="#3a3a2a" stroke-width="2.5" fill="none"/><circle cx="41" cy="7" r="3.5" fill="#3a3a2a"/><circle cx="79" cy="7" r="3.5" fill="#3a3a2a"/>`;else s+=`<path d="M60 22l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z" fill="#fff3a8" stroke="${d}" stroke-width="1"/>`}
+else if(/Beanie|Earflap/.test(name)){s=`<path d="M38 34q0-26 22-26t22 26z" fill="${c}" stroke="${WS}" stroke-width="2.5"/><rect x="36" y="31" width="48" height="7" rx="3" fill="${d}" stroke="${WS}" stroke-width="2"/><circle cx="60" cy="6" r="4" fill="#fff9db" stroke="${WS}" stroke-width="2"/>`;if(/Earflap/.test(name))s+=`<rect x="35" y="34" width="7" height="16" rx="3" fill="${c}" stroke="${WS}" stroke-width="2"/><rect x="78" y="34" width="7" height="16" rx="3" fill="${c}" stroke="${WS}" stroke-width="2"/>`}
+else if(/Beret/.test(name))s=`<ellipse cx="60" cy="24" rx="26" ry="10" fill="${c}" stroke="${WS}" stroke-width="2.5"/><circle cx="60" cy="13" r="2.5" fill="${d}"/>`;
+else if(/Sunhat/.test(name))s=`<ellipse cx="60" cy="32" rx="36" ry="7" fill="${c}" stroke="${WS}" stroke-width="2.5"/><path d="M42 31q0-22 18-22t18 22z" fill="${c}" stroke="${WS}" stroke-width="2.5"/><path d="M43 28h34" stroke="#ef91a8" stroke-width="3"/>`;
+else if(/Visor/.test(name))s=`<path d="M38 30q22-12 44 0" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M56 28h36q-4 8-18 7z" fill="${d}" stroke="${WS}" stroke-width="2"/>`;
+else if(/Bonnet/.test(name))s=`<path d="M36 40q-2-32 24-32t24 32q-8-8-24-8t-24 8z" fill="${c}" stroke="${WS}" stroke-width="2.5"/><path d="M40 40q-2 10 2 16m36-16q2 10-2 16" stroke="${d}" stroke-width="3" fill="none"/>`;
+else if(/Cap/.test(name))s=`<path d="M39 32q0-22 21-22t21 22z" fill="${c}" stroke="${WS}" stroke-width="2.5"/><path d="M60 31h32q-3 7-16 6H60z" fill="${d}" stroke="${WS}" stroke-width="2" stroke-linejoin="round"/>`;
+else s=`<path d="M38 32q0-24 22-24t22 24z" fill="${c}" stroke="${WS}" stroke-width="2.5"/><path d="M28 33q32 8 64 0" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M28 33q32 8 64 0" stroke="${WS}" stroke-width="1.5" fill="none" opacity=".6"/>`;
+if(/Mushroom/.test(name))s+=`<circle cx="52" cy="20" r="3" fill="#fff9db"/><circle cx="68" cy="17" r="3.5" fill="#fff9db"/><circle cx="61" cy="26" r="2.5" fill="#fff9db"/>`;
+if(/Flower|Daisy|Lily/.test(name)&&!/Cap$/.test(name)===false)s+=`<circle cx="80" cy="28" r="4" fill="#fff9db" stroke="#f4bd63" stroke-width="1.5"/>`;
+return `<g class="wear-hat" transform="translate(0 11)">${s}</g>`}
+function wearAccessory(name,c){const d=shade(c,-35);let s;
+if(/Glasses/.test(name))s=`<circle cx="49" cy="52" r="8" fill="#bfe6f5" fill-opacity=".55" stroke="${d}" stroke-width="2.5"/><circle cx="71" cy="52" r="8" fill="#bfe6f5" fill-opacity=".55" stroke="${d}" stroke-width="2.5"/><path d="M57 52h6M41 50l-7-3m45 3 7-3" stroke="${d}" stroke-width="2.5" fill="none"/>`;
+else if(/Wings/.test(name))s=`<g class="wear-wings"><ellipse cx="30" cy="88" rx="16" ry="22" fill="#fff9db" fill-opacity=".85" stroke="${d}" stroke-width="2.5" transform="rotate(20 30 88)"/><ellipse cx="90" cy="88" rx="16" ry="22" fill="#fff9db" fill-opacity=".85" stroke="${d}" stroke-width="2.5" transform="rotate(-20 90 88)"/><path d="M26 84h8m-8 8h8m54-8h-8m8 8h-8" stroke="#3a3a2a" stroke-width="2"/></g>`;
+else if(/Scarf/.test(name))s=`<path d="M44 78q16 8 32 0v7q-16 8-32 0z" fill="${c}" stroke="${WS}" stroke-width="2"/><path d="M68 84l4 18h-8l1-18z" fill="${c}" stroke="${WS}" stroke-width="2"/>`;
+else if(/Necklace|Brooch|Pin|Charm/.test(name))s=`<path d="M48 79q12 10 24 0" fill="none" stroke="${d}" stroke-width="2"/><path d="M60 86l2.5 4 4.5.5-3.3 3 1 4.3-4.7-2.3-4.7 2.3 1-4.3-3.3-3 4.5-.5z" fill="${c}" stroke="${WS}" stroke-width="1.5"/>`;
+else if(/Backpack/.test(name))s=`<rect x="30" y="88" width="14" height="24" rx="5" fill="${c}" stroke="${WS}" stroke-width="2.5"/><path d="M46 90q6 8 0 18" fill="none" stroke="${d}" stroke-width="2.5"/>`;
+else if(/Satchel|Tote|Bag|Purse|Basket/.test(name))s=`<path d="M84 96q6-10 12 0" fill="none" stroke="${d}" stroke-width="2.5"/><rect x="80" y="96" width="20" height="17" rx="3" fill="${c}" stroke="${WS}" stroke-width="2.5"/>${/Basket/.test(name)?'<path d="M82 103h16m-8-6v14" stroke="'+d+'" stroke-width="1.5"/>':''}`;
+else if(/Boots|Socks/.test(name))s=`<path d="M45 140h11v9h-13q-3 0-3-3t5-3z" fill="${c}" stroke="${WS}" stroke-width="2.2" stroke-linejoin="round"/><path d="M64 140h11v6q5 0 5 3t-3 3H64z" fill="${c}" stroke="${WS}" stroke-width="2.2" stroke-linejoin="round"/>`;
+else if(/Mittens/.test(name))s=`<ellipse cx="31" cy="112" rx="6" ry="7" fill="${c}" stroke="${WS}" stroke-width="2.2"/><ellipse cx="89" cy="112" rx="6" ry="7" fill="${c}" stroke="${WS}" stroke-width="2.2"/>`;
+else if(/Umbrella/.test(name))s=`<path d="M80 84q12-16 24 0z" fill="${c}" stroke="${WS}" stroke-width="2.2"/><path d="M92 84v24q0 5-4 4" fill="none" stroke="${WS}" stroke-width="2.2"/>`;
+else if(/Belt/.test(name))s=`<rect x="43" y="110" width="34" height="6" fill="${c}" stroke="${WS}" stroke-width="2"/><rect x="56" y="109" width="8" height="8" rx="1" fill="#ffdf83" stroke="${WS}" stroke-width="1.5"/>`;
+else if(/Watch|Bracelet/.test(name))s=`<rect x="82" y="104" width="10" height="5" rx="2" fill="${c}" stroke="${WS}" stroke-width="1.8"/><circle cx="87" cy="106.5" r="3.5" fill="#fff9db" stroke="${d}" stroke-width="1.8"/>`;
+else s=`<circle cx="86" cy="104" r="4" fill="${c}" stroke="${WS}" stroke-width="2"/>`;
+return `<g class="wear-accessory" transform="${/Glasses/.test(name)?'translate(0 12)':''}">${s}</g>`}
+function wearPlush(name,i,c){const d=shade(c,-40);return `<g class="wear-plush"><ellipse cx="112" cy="140" rx="15" ry="13" fill="${c}" stroke="${WS}" stroke-width="2.5"/><circle cx="103" cy="124" r="5.5" fill="${c}" stroke="${WS}" stroke-width="2.2"/><circle cx="121" cy="124" r="5.5" fill="${c}" stroke="${WS}" stroke-width="2.2"/><circle cx="112" cy="131" r="12" fill="${c}" stroke="${WS}" stroke-width="2.5"/><circle cx="108" cy="130" r="1.8" fill="#243b35"/><circle cx="116" cy="130" r="1.8" fill="#243b35"/><path d="M109 135q3 3 6 0" fill="none" stroke="${WS}" stroke-width="1.6" stroke-linecap="round"/><circle cx="104" cy="134" r="2" fill="#ef91a8" opacity=".8"/><circle cx="120" cy="134" r="2" fill="#ef91a8" opacity=".8"/><ellipse cx="112" cy="143" rx="7" ry="5" fill="#fff9db" opacity=".55"/><path d="M100 112q12-6 24 0" stroke="${d}" stroke-width="0" fill="none"/></g>`}
+function headInner(name){const all=animals.Common.concat(animals.Rare,animals.Legendary);const svg=(!name||name==='Frog')?frogWalkerSvg():animalSvg(name,Math.max(all.indexOf(name),0));return {inner:svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,''),vb:(!name||name==='Frog')?80:100}}
+function dressedAvatarSvg(){const p=getProfile(),name=p?(p.profileAnimal||'Bunny'):'Frog',outfit=getOutfit(p),h=headInner(name);
+const fur=(!name||name==='Frog')?'#69bd52':['#f2a6b8','#efc56d','#a5d98d','#93cde0','#bc9cdb','#f49d72','#d2ad85','#f3e7cf'][Math.max(animals.Common.concat(animals.Rare,animals.Legendary).indexOf(name),0)%8];
+const idx=(slot)=>itemCategories[slot].indexOf(outfit[slot]);
+let back='',body='',front='';
+if(outfit.Accessories&&/Wings/.test(outfit.Accessories))back+=wearAccessory(outfit.Accessories,itemColor('Accessories',idx('Accessories')));
+body+=`<ellipse cx="60" cy="156" rx="13" ry="5" fill="${fur}" stroke="${WS}" stroke-width="2.5"/><ellipse cx="74" cy="156" rx="13" ry="5" fill="${fur}" stroke="${WS}" stroke-width="2.5"/>`;
+body+=`<rect x="46" y="118" width="11" height="36" rx="5" fill="${fur}" stroke="${WS}" stroke-width="2.5"/><rect x="64" y="118" width="11" height="36" rx="5" fill="${fur}" stroke="${WS}" stroke-width="2.5"/>`;
+body+=`<ellipse cx="31" cy="104" rx="6" ry="13" fill="${fur}" stroke="${WS}" stroke-width="2.5" transform="rotate(12 31 104)"/><ellipse cx="89" cy="104" rx="6" ry="13" fill="${fur}" stroke="${WS}" stroke-width="2.5" transform="rotate(-12 89 104)"/>`;
+body+=`<rect x="38" y="78" width="44" height="42" rx="18" fill="${fur}" stroke="${WS}" stroke-width="2.5"/><ellipse cx="60" cy="102" rx="14" ry="13" fill="#fff9db" opacity=".45"/>`;
+if(outfit['Pants and Skirts'])body+=wearBottom(outfit['Pants and Skirts'],idx('Pants and Skirts'),itemColor('Pants and Skirts',idx('Pants and Skirts')));
+if(outfit.Clothing)body+=wearClothing(outfit.Clothing,itemColor('Clothing',idx('Clothing')));
+const scale=76/h.vb;
+body+=`<g transform="translate(22 12) scale(${scale})">${h.inner}</g>`;
+if(outfit.Headwear)front+=wearHat(outfit.Headwear,itemColor('Headwear',idx('Headwear')));
+if(outfit.Accessories&&!/Wings/.test(outfit.Accessories))front+=wearAccessory(outfit.Accessories,itemColor('Accessories',idx('Accessories')));
+if(outfit.Accessories&&/Boots|Socks/.test(outfit.Accessories)){}
+if(outfit.Plushies)front+=wearPlush(outfit.Plushies,idx('Plushies'),itemColor('Plushies',idx('Plushies')));
+const worn=wearSlots.filter(s=>outfit[s]).map(s=>outfit[s]);
+return `<svg class="dressed-avatar" viewBox="0 0 130 164" role="img" aria-label="${name}${worn.length?' wearing '+worn.join(', '):''}"><ellipse cx="66" cy="160" rx="46" ry="4" fill="#124e4622"/>${back}${body}${front}</svg>`}
 /* ---- Inventory ---- */
 let invFilter='All';
 const invCatLabels={'Clothing':'Clothing','Pants and Skirts':'Pants & Skirts','Headwear':'Headwear','Accessories':'Accessories','Plushies':'Plushies'};
 function invList(v){return Array.isArray(v)?v.filter((x,i,a)=>typeof x==='string'&&a.indexOf(x)===i):[]}
 function goToTab(id){const t=document.querySelector(`header [role=tab][aria-controls="${id}"]`);showPanel(id,t);window.scrollTo({top:0,behavior:'smooth'})}
 function invEmpty(art,title,text,btnLabel,target){const box=document.createElement('div');box.className='inv-empty';box.innerHTML=`<div class="inv-empty-art" aria-hidden="true">${art}</div><h3></h3><p></p><button type="button"></button>`;box.querySelector('h3').textContent=title;box.querySelector('p').textContent=text;const b=box.querySelector('button');b.textContent=btnLabel;b.onclick=()=>goToTab(target);return box}
-function invItemCard(name,cat,i){const c=document.createElement('article');c.className='inv-card';c.innerHTML=shopArt(cat,i)+'<div class="inv-name"></div><div class="inv-cat"></div>';c.querySelector('.inv-name').textContent=name;c.querySelector('.inv-cat').textContent=invCatLabels[cat]||cat;c.setAttribute('aria-label',`${name}, ${invCatLabels[cat]||cat}`);return c}
-function invCharCard(name,current){const all=animals.Common.concat(animals.Rare,animals.Legendary),c=document.createElement('article');c.className='inv-card inv-char'+(current?' is-current':'');c.innerHTML=animalSvg(name,Math.max(all.indexOf(name),0))+'<div class="inv-name"></div><div class="inv-cat"></div>';c.querySelector('.inv-name').textContent=name;const rarity=animals.Legendary.includes(name)?'Legendary':animals.Rare.includes(name)?'Rare':'Character';c.querySelector('.inv-cat').textContent=current?'✓ Your character':rarity;return c}
+function invItemCard(name,cat,i,wearing){const wearable=wearSlots.includes(cat),c=document.createElement(wearable?'button':'article');if(wearable){c.type='button';c.setAttribute('aria-pressed',String(!!wearing));c.onclick=()=>toggleWear(cat,name)}c.className='inv-card'+(wearing?' is-wearing':'');c.innerHTML=shopArt(cat,i)+(wearing?'<span class="inv-wear-badge">✓ Wearing</span>':'')+'<div class="inv-name"></div><div class="inv-cat"></div>';c.querySelector('.inv-name').textContent=name;c.querySelector('.inv-cat').textContent=wearing?'Tap to take off':(invCatLabels[cat]||cat);c.setAttribute('aria-label',`${name}, ${invCatLabels[cat]||cat}${wearable?(wearing?', wearing. Tap to take off':', tap to wear'):''}`);return c}
+function invCharCard(name,current){const all=animals.Common.concat(animals.Rare,animals.Legendary),c=document.createElement('button');c.type='button';c.className='inv-card inv-char'+(current?' is-current':'');c.setAttribute('aria-pressed',String(!!current));c.innerHTML=animalSvg(name,Math.max(all.indexOf(name),0))+(current?'<span class="inv-wear-badge">✓ Your character</span>':'')+'<div class="inv-name"></div><div class="inv-cat"></div>';c.querySelector('.inv-name').textContent=name;const rarity=animals.Legendary.includes(name)?'Legendary':animals.Rare.includes(name)?'Rare':'Character';c.querySelector('.inv-cat').textContent=current?'✓ Your character':'Tap to choose';c.setAttribute('aria-label',name+', '+rarity+(current?', your character':', tap to make your character'));c.onclick=()=>{if(current){document.getElementById('status').textContent=`${name} is already your character!`;return}chooseAnimal(name,animals.Legendary.includes(name)?legendCost:animals.Rare.includes(name)?rareCost:0)};return c}
 function invGroup(title,count,cards){const g=document.createElement('div');g.className='inv-group';const h=document.createElement('h3');h.className='inv-group-title';h.innerHTML='<span></span><span class="inv-count"></span>';h.firstChild.textContent=title;h.lastChild.textContent=count;const grid=document.createElement('div');grid.className='inv-grid';cards.forEach(c=>grid.append(c));g.append(h,grid);return g}
 function renderInventory(){
 const summary=document.getElementById('invSummary'),filters=document.getElementById('invFilters'),body=document.getElementById('invBody');
 if(!summary||!filters||!body)return;
 const p=getProfile(),cats=Object.keys(itemCategories),paid=animals.Rare.concat(animals.Legendary);
 const ownedItems=p?invList(p.ownedItems):[],ownedAnimals=p?invList(p.ownedAnimals):[];
-const current=p?(p.profileAnimal||'Bunny'):'';
+const current=p?(p.profileAnimal||'Bunny'):'',outfit=getOutfit(p),wornCount=wearSlots.filter(sl=>outfit[sl]).length;
 const boughtChars=ownedAnimals.filter(a=>paid.includes(a)||!animals.Common.includes(a));
 const groups=[];let catalogOwned=0;
-cats.forEach(cat=>{const list=itemCategories[cat],owned=list.map((n,i)=>({n,i})).filter(o=>ownedItems.includes(o.n));catalogOwned+=owned.length;groups.push({key:cat,label:invCatLabels[cat]||cat,total:list.length,cards:owned.map(o=>invItemCard(o.n,cat,o.i))})});
+cats.forEach(cat=>{const list=itemCategories[cat],owned=list.map((n,i)=>({n,i})).filter(o=>ownedItems.includes(o.n));catalogOwned+=owned.length;groups.push({key:cat,label:invCatLabels[cat]||cat,total:list.length,cards:owned.map(o=>invItemCard(o.n,cat,o.i,outfit[cat]===o.n))})});
 const other=ownedItems.filter(n=>!cats.some(cat=>itemCategories[cat].includes(n)));
 if(other.length)groups.push({key:'Other',label:'Other treasures',total:other.length,cards:other.map((n,i)=>invItemCard(n,'Other',i))});
 groups.push({key:'Characters',label:'🐾 Characters',total:paid.length,cards:boughtChars.map(n=>invCharCard(n,n===current))});
 const totalOwned=ownedItems.length+boughtChars.length,totalAvail=cats.reduce((t,c)=>t+itemCategories[c].length,0)+other.length+paid.length,pct=totalAvail?Math.round(totalOwned/totalAvail*100):0;
 summary.replaceChildren();
-const av=document.createElement('div');av.className='inv-avatar';av.innerHTML=!p||!current||current==='Frog'?frogWalkerSvg():animalSvg(current,Math.max(animals.Common.concat(animals.Rare,animals.Legendary).indexOf(current),0));
+const av=document.createElement('div');av.className='inv-avatar';av.innerHTML=dressedAvatarSvg();
 const info=document.createElement('div');info.className='inv-info';
 const who=document.createElement('div');who.className='inv-player';who.textContent=p?`${p.name}'s backpack`:(bankKey()?'No saved inventory for that username':'Enter your username to see your inventory');
 info.append(who);
 if(p){const chips=document.createElement('div');chips.className='inv-chips';[`🪙 ${Math.floor(Number(p.balance)||0)} coins`,`🛍️ ${ownedItems.length} of ${totalAvail-paid.length} shop items`,`🐾 ${boughtChars.length} of ${paid.length} characters bought`,`⭐ Character: ${current}`].forEach(t=>{const s=document.createElement('span');s.textContent=t;chips.append(s)});info.append(chips);
 const prog=document.createElement('div');prog.className='inv-progress';prog.innerHTML=`<div class="inv-bar" role="progressbar" aria-label="Collection progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div class="inv-fill" style="width:${pct}%"></div></div><span class="inv-pct">${pct}%</span>`;info.append(prog)}
+if(p&&totalOwned>0){const hint=document.createElement('div');hint.className='inv-hint';hint.textContent=wornCount?`Wearing ${wornCount} of 5 slots. Tap a worn item to take it off.`:'Tap an item to wear it on your avatar!';info.append(hint);if(wornCount){const act=document.createElement('div');act.className='inv-actions';const b=document.createElement('button');b.type='button';b.id='takeOffAll';b.textContent='Take off all';b.onclick=takeOffAll;act.append(b);info.append(act)}}
 summary.append(av,info);
 filters.replaceChildren();
 [['All','All'],...groups.map(g=>[g.key,g.label])].forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(invFilter===key));b.textContent=label;b.onclick=()=>{invFilter=key;renderInventory()};filters.append(b)});
